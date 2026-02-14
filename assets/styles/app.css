@@ -1,3 +1,835 @@
-body {
-    background-color: skyblue;
+/* =====================================================
+   GLOBAL
+===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff;
+}
+
+textarea, input, select {
+    font-family: inherit; /* reprend la police du parent */
+    font-size: 1rem;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+.site-header {
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    color: #fff;
+    padding: 1rem 2rem;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo a {
+    text-decoration: none;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    transition: color 0.3s;
+}
+
+.logo a:hover {
+    color: #ffdd59;
+}
+
+/* Navigation */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #ffdd59;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #ffdd59;
+}
+
+/* Responsive header */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+}
+
+/* Zone utilisateur dans le header */
+.nav-user {
+    color: #ffdd59;
+    font-weight: 600;
+}
+
+/* Bouton logout dans le header */
+.site-header .btn {
+    padding: 6px 14px;
+    background-color: transparent;
+    border: 2px solid #ffdd59;
+    color: #ffdd59;
+    border-radius: 20px;
+}
+
+.site-header .btn:hover {
+    background-color: #ffdd59;
+    color: #182848;
+}
+
+/* =====================================================
+   CONTENU PRINCIPAL 
+===================================================== */
+.example-wrapper {
+    margin: 2rem auto;
+    max-width: 800px;
+    width: 95%;
+    line-height: 1.6;
+}
+
+.example-wrapper h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: #182848;
+    margin-bottom: 2rem;
+}
+
+.example-wrapper ul {
+    list-style: none;
+    padding: 0;
+}
+
+.example-wrapper li {
+    background: #f5f5f5;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+}
+
+.example-wrapper h3 {
+    font-size: 1.4rem;
+    color: #4b6cb7;
+    margin-bottom: 0.6rem;
+}
+
+.example-wrapper p {
+    color: #333;
+}
+
+.no-articles {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
+
+/* Boutons supplémentaires pour pages article CRUD */
+.example-wrapper .article-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.example-wrapper .article-buttons .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.2s ease;
+}
+
+.example-wrapper .article-buttons .btn-back {
+    background-color: #5bc0de;
+}
+
+.example-wrapper .article-buttons .btn-back:hover {
+    background-color: #31b0d5;
+}
+
+.example-wrapper .article-buttons .btn-edit {
+    background-color: #f0ad4e;
+}
+
+.example-wrapper .article-buttons .btn-edit:hover {
+    background-color: #ec971f;
+}
+
+/* .example-wrapper .article-buttons form button {
+    background-color: #d9534f;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+} */
+
+.example-wrapper .article-buttons form {
+    margin: 0; 
+    padding: 0;
+    display: inline-flex;
+}
+
+/* .example-wrapper .article-buttons form button:hover {
+    background-color: #c9302c;
+} */
+
+/* Responsive */
+@media (max-width: 768px) {
+    .example-wrapper .article-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* =====================================================
+   FORMULAIRE 
+===================================================== */
+
+/* Wrapper central */
+.article-form-wrapper {
+    max-width: 700px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background-color: #fdfdfd;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Titre de la page */
+.article-form-wrapper h1 {
+    text-align: center;
+    font-size: 2rem;
+    color: #182848;
+    margin-bottom: 2rem;
+}
+
+/* Formulaire */
+.article-form-wrapper form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* Labels */
+.article-form-wrapper label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+/* Champs du formulaire (input, textarea, select) */
+.article-form-wrapper input,
+.article-form-wrapper textarea,
+.article-form-wrapper select,
+.article-form-wrapper .form-control {
+    width: 100%;
+    font-size: 1rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    transition: border-color 0.2s, box-shadow 0.2s, all 0.2s;
+    margin-bottom: 1.2rem;
+}
+
+.article-form-wrapper textarea {
+    min-height: 120px;
+}
+
+/* Focus sur les champs */
+.article-form-wrapper input:focus,
+.article-form-wrapper textarea:focus,
+.article-form-wrapper select:focus,
+.article-form-wrapper .form-control:focus {
+    border-color: #4b6cb7;
+    box-shadow: 0 0 0 3px rgba(75,108,183,0.2);
+    outline: none;
+}
+
+/* Bouton submit */
+.article-form-wrapper .btn-submit {
+    padding: 12px 0;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(90deg, #4b6cb7, #182848);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.article-form-wrapper .btn-submit:hover {
+    background: linear-gradient(90deg, #182848, #4b6cb7);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Lien retour à la liste */
+.article-form-wrapper .back-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    text-decoration: none;
+    color: #4b6cb7;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.article-form-wrapper .back-link:hover {
+    color: #182848;
+    text-decoration: underline;
+}
+
+/* Messages d'erreur */
+.article-form-wrapper .form-error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .article-form-wrapper {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+    }
+
+    .article-form-wrapper h1 {
+        font-size: 1.6rem;
+    }
+}
+
+
+/* ======================= Catégories ======================= */
+.category-list {
+    display: flex;               
+    justify-content: center;     
+    flex-wrap: wrap;             
+    list-style: none;            
+    padding: 0;                  
+    margin: 2rem 0 2rem 0;       /* marge en haut et en bas de 2rem */
+}
+
+
+.category-list li {
+    margin: 4px 6px;             /* espacement entre les chips */
+}
+
+.category-chip {
+    display: inline-block;          /* garde le format "chip" */
+    background-color: #f8f8f5;      /* blanc cassé */
+    color: #333;                    /* texte sombre */
+    padding: 10px 16px;             /* un peu plus d’espace pour le hover */
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.category-chip:hover {
+    background-color: #e2e2d9;      /* survol */
+    transform: translateY(-2px);    /* effet léger */
+    cursor: pointer;                /* indique que c'est cliquable */
+}
+
+.no-category {
+    text-align: center;          /* centre le texte si aucune catégorie */
+}
+
+
+/* =====================================================
+   PAGE LOGIN
+===================================================== */
+body form.login-form {
+    max-width: 380px;
+    margin: 4rem auto;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+body form h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #182848;
+}
+
+body form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+
+body form .form-control {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 1.2rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+body form .form-control:focus {
+    border-color: #4b6cb7;
+    box-shadow: 0 0 0 3px rgba(75,108,183,0.2);
+    outline: none;
+}
+
+body form .btn {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 10px;
+    background-color: #4b6cb7;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+body form .btn:hover {
+    background-color: #182848;
+}
+
+body form .alert-danger {
+    background-color: #fdecea;
+    color: #b71c1c;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Message en bas du formulaire */
+body form p.signup-message {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+body form p.signup-message a {
+    color: #4b6cb7;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+body form p.signup-message a:hover {
+    color: #182848;
+    text-decoration: underline;
+}
+
+
+/* =====================================================
+   BOUTONS GENERAUX
+===================================================== */
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #4b6cb7;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover { 
+    background-color: #182848; 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+} 
+
+.btn:active { 
+    transform: translateY(0); 
+    background-color: #182848; 
+}
+
+/* bouton supprimer */
+
+.delete-form {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.delete-button {
+    all: unset; /* reset propre et contrôlé */
+
+    display: inline-block;
+    background-color: #e74c3c !important;
+    color: #ffffff !important;
+
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+
+    transition: all 0.25s ease;
+}
+
+.delete-button:hover {
+    background-color: #c0392b !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+
+.delete-button:active {
+    transform: scale(0.98);
+}
+
+.btn-edit {
+    background-color: #f0ad4e;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-edit:hover {
+    background-color: #ec971f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Bouton Supprimer */
+.btn-delete {
+    background-color: #d9534f;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-delete:hover {
+    background-color: #c9302c;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+.btn-new { 
+    background-color: #41a26f; 
+} 
+.btn-new:hover { 
+    background-color: #2b6b49;
+}
+
+.btn-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    padding: 8px 16px;
+    background-color: #e9eef6;
+    color: #182848;
+    font-weight: 600;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.btn-return:hover {
+    background-color: #d6deef;
+    transform: translateX(-4px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.article-buttons button {
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    font: inherit;
+    line-height: normal;
+}
+
+/* .article-buttons .btn {
+    height: 40px;
+    line-height: 40px;
+} */
+
+.article-buttons a.btn,
+.article-buttons button.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    padding: 0 16px;
+    line-height: 1;
+}
+
+.btn-update-small {
+    padding: 8px 16px;       /* moins grand que le bouton par défaut */
+    font-size: 0.95rem;      /* texte un peu plus petit */
+    border-radius: 8px;
+}
+
+.article-buttons {
+    display: flex;
+    justify-content: center;  /* centre horizontalement tous les boutons */
+    align-items: center;      /* centre verticalement */
+    gap: 1rem;                /* espace entre les boutons */
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+
+
+.article-buttons form {
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+
+/* Force le style rouge pour Delete */
+.article-buttons .btn-delete {
+    background-color: #d9534f !important;
+    color: #fff;
+}
+
+.article-buttons .btn-delete:hover {
+    background-color: #c9302c !important;
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+.alert-success {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 12px 16px;
+    background-color: #e6f7ec;
+    color: #1e7e34;
+    border-radius: 10px;
+    font-weight: 500;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.site-footer {
+    background-color: #182848;
+    color: #fff;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.footer-content p {
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    position: relative;
+}
+
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -3px;
+    left: 0;
+    background-color: #ffdd59;
+    transition: width 0.3s;
+}
+
+.footer-links a:hover::after {
+    width: 100%;
+}
+
+.footer-links a:hover {
+    color: #ffdd59;
+}
+
+@media (max-width: 768px) {
+    .footer-links {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* =====================================================
+   BACK OFFICE
+===================================================== */
+.example-wrapper-index {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.example-wrapper-index h1 {
+    font-size: 2rem;
+    color: var(--primary-dark);
+    margin-bottom: 2rem;
+}
+
+/* =====================================================
+   ARTICLE INDEX STYLE
+===================================================== */
+.example-wrapper-index {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.example-wrapper-index .index-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.example-wrapper-index h1 {
+    font-size: 2rem;
+    color: var(--primary-dark);
+}
+
+/* Tableau stylé */
+.example-wrapper-index table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #f5f5f5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.example-wrapper-index th,
+.example-wrapper-index td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.example-wrapper-index th {
+    background-color: var(--primary);
+    color: #000000;
+    font-weight: 600;
+}
+
+.example-wrapper-index tr:last-child td {
+    border-bottom: none;
+}
+
+/* Actions dans tableau */
+.table-actions .btn {
+    margin-right: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .example-wrapper-index .index-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .example-wrapper-index h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0;
+    }
+
+    .table-actions .btn {
+        margin-bottom: 0.5rem;
+    }
+}
+

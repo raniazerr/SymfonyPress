@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier l'article{% endblock %}
+
+{% block body %}
+<div class="article-form-wrapper">
+    <h1>Modifier l’article</h1>
+
+    {{ include('article/_form.html.twig', {'button_label': 'Modifier'}) }}
+
+    <div class="article-buttons" style="margin-top: 1.5rem;">
+        <a href="{{ path('app_article_user_index', {'id': app.user.id}) }}" class="btn btn-return">
+            ← Retour
+        </a>
+    </div>
+</div>
+{% endblock %}

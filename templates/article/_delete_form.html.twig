@@ -1,0 +1,13 @@
+                    <form method="post"
+                            action="{{ path('app_article_delete', {'id': article.id}) }}"
+                            onsubmit="return confirm('Voulez-vous vraiment supprimer cet article ?');"
+                            class="delete-form">
+
+                            <input type="hidden"
+                                name="_token"
+                                value="{{ csrf_token('delete' ~ article.id) }}">
+
+                            <button type="submit" class="delete-button">
+                                Supprimer
+                            </button>
+                    </form>

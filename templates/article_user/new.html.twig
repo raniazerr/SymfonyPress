@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel Article{% endblock %}
+
+{% block body %}
+<div class="article-form-wrapper">
+    <h1>Créer un Nouvel Article</h1>
+
+    {{ include('article/_form.html.twig') }}
+
+    <a href="{{ path('app_article_user_index', {'id': app.user.id}) }}" class="btn btn-return">← Retour à la liste</a>
+</div>
+{% endblock %}

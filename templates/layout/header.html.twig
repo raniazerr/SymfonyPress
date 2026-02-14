@@ -1,0 +1,43 @@
+<header class="site-header">
+    <nav class="nav-container">
+        <h1 class="logo">
+            <a href="{{ path('app_home') }}">SymfonyPress</a>
+        </h1>
+
+        <ul class="nav-links">
+            <li>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_article_index') }}">Accueil (Admin)</a> 
+                     {% else %}
+                        <a href="{{ path('app_home') }}">Accueil</a> 
+                    {% endif %}
+            </li>
+
+            <li>
+            {% if app.user %}
+                {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_article_new') }}">Créer un article</a> 
+                {% else %}
+                        <a href="{{ path('app_article_user_new') }}">Créer un article</a> 
+                {% endif %}
+            {% endif %}
+            </li>
+
+            <li>
+            {% if app.user %}
+                    <a href="{{ path('app_article_user_index', { id: app.user.id }) }}">Mes articles</a>
+            {% endif %}
+            </li>
+
+
+            <li>
+                {% if app.user %}
+                    <a href="{{ logout_path() }}">Déconnexion</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}">Connexion / Inscription</a>
+                {% endif %}
+            </li>
+        </ul>
+    </nav>
+</header>
+

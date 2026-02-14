@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Articles dans {{ category.name }}{% endblock %}
+
+{% block body %}
+<div class="example-wrapper">
+    <h2>Articles dans la catégorie : {{ category.name }}</h2>
+    
+       <a href="{{ path('app_home') }}" class="btn btn-return">
+    ← Retour à la liste
+        </a>
+
+    {% if articles|length > 0 %}
+        <ul>
+            {% for article in articles %}
+                <li class="article-card">
+                    <h3>{{ article.title }}</h3>
+                    <p>{{ article.content|slice(0, 200) ~ '...' }}</p>
+                    <a href="{{ path('app_article', {'slug': article.slug}) }}" class="btn btn-primary">
+                        Lire l'article
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+    {% else %}
+        <p class="no-articles">Aucun article dans cette catégorie.</p>
+    {% endif %}
+</div>
+{% endblock %}

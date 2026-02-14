@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Article index{% endblock %}
+
+{% block body %}
+    <div class="example-wrapper-index">
+    <div class="index-header">
+        <h1>Liste des Articles 🌼</h1>
+        <a href="{{ path('app_article_new') }}" class="btn btn-new">➕ Créer un article</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Slug</th>
+                <th>Content</th>
+                <th>Created_at</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for article in articles %}
+            <tr>
+                <td>{{ article.id }}</td>
+                <td>{{ article.title }}</td>
+                <td>{{ article.slug }}</td>
+                <td>{{ article.content }}</td>
+                <td>{{ article.createdAt ? article.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+              <td class="table-actions">
+        <a href="{{ path('app_article_show', {'id': article.id}) }}" class="btn btn-show">Lire plus</a>
+        <a href="{{ path('app_article_edit', {'id': article.id}) }}" class="btn btn-edit">Modifier</a>
+            </td>
+
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">Pas d'articles disponible</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+</div>
+
+
+{% endblock %}

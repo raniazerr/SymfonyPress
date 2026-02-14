@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ArticleController!{% endblock %}
+
+{% block body %}
+<div class="example-wrapper">
+    <h2>Article 🌷</h2>
+    <a href="{{ path('app_home') }}" class="btn btn-return">← Retour</a>
+    <ul class="example-wrapper">
+        <li class="article-card">
+            <h3>{{ article.title }}</h3>
+            <p>{{ article.content }}</p>
+        </li>
+        
+</div>
+{% endblock %}

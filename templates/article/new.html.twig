@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Article{% endblock %}
+
+{% block body %}
+
+<div class="article-form-wrapper">
+    <h1>Créer un Nouvel Article</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.title) }}
+
+        {{ form_row(form.content) }}
+
+        {# Category : select avec noms plutôt qu'ID #}
+        {{ form_row(form.category_id) }}
+
+        <button type="submit" class="btn-submit">Enregistrer</button>
+    {{ form_end(form) }}
+
+    <div style="margin-top: 1.5rem;">
+    <a href="{{ path('app_home') }}" class="btn btn-return"> ← Retour</a>
+    </div>
+</div>
+
+{% endblock %}

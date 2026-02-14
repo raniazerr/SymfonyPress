@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Articles - SymfonyPress{% endblock %}
+
+{% block body %}
+
+
+    {# ======================= Catégories ======================= #}
+    
+{% if categories|length > 0 %}
+    <ul class="category-list">
+        {% for category in categories %}
+            <li>
+                <a href="{{ path('category_show', {'id': category.id}) }}" class="category-chip">
+                    {{ category.name }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="no-category">Aucune catégorie disponible pour le moment.</p>
+{% endif %}
+
+
+
+    {# ======================= Articles ======================= #}
+    <div class="example-wrapper">
+    <h2>Tous les Articles 🌼</h2>
+    <ul class="example-wrapper">
+        {% for article in articles %}
+            <li class="article-card">
+                <h3>{{ article.title }}</h3>
+                <p>{{ article.content|slice(0, 200) ~ '...' }}</p>
+                <!-- Bouton vers l'article individuel -->
+                <a href="{{ path('app_article', {'slug': article.slug}) }}" class="btn btn-primary">
+                    Lire l'article
+                </a>
+            </li>
+        {% else %}
+            <li class="no-articles">Aucun article disponible.</li>
+        {% endfor %}
+    </ul>
+
+</div>
+{% endblock %}

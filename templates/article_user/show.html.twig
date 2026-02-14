@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/articles.css') }}">
+{% endblock %}
+
+{% block title %}Mes articles{% endblock %}
+
+{% block body %}
+<main class="example-wrapper">
+    <h1>Mes Articles 🌷</h1>
+    <br>
+    <ul>
+        {% for article in articles %}
+            <li>
+                <h3>{{ article.title }}</h3>
+                <small>{{ article.createdAt|date('d/m/Y H:i') }}</small>
+
+                <p>{{ article.content|nl2br }}</p>
+
+                <div class="article-buttons">
+                    <a href="{{ path('app_article_user_edit', {id: article.id}) }}" class="btn btn-edit">
+                        Modifier
+                    </a>
+
+                    <form method="post"
+                            action="{{ path('app_article_user_delete', {'id': article.id}) }}"
+                            onsubmit="return confirm('Voulez-vous vraiment supprimer cet article ?');"
+                            class="delete-form">
+
+                            <input type="hidden"
+                                name="_token"
+                                value="{{ csrf_token('delete' ~ article.id) }}">
+
+                            <button type="submit" class="delete-button">
+                                Supprimer
+                            </button>
+                    </form>
+                    
+                </div>
+            </li>
+        {% else %}
+            <li class="no-articles">Aucun article trouvé.</li>
+        {% endfor %}
+    </ul>
+
+</main>
+{% endblock %}
